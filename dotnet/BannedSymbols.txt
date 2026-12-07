@@ -1,0 +1,10 @@
+P:System.DateTime.Now;Use TimeProvider.GetLocalNow() for deterministic testable time (CS-001)
+P:System.DateTime.UtcNow;Use TimeProvider.GetUtcNow() for deterministic testable time (CS-001)
+P:System.DateTimeOffset.Now;Use TimeProvider.GetLocalNow() for deterministic testable time (CS-001)
+P:System.DateTimeOffset.UtcNow;Use TimeProvider.GetUtcNow() for deterministic testable time (CS-001)
+T:System.Runtime.Serialization.Formatters.Binary.BinaryFormatter;Insecure serializer forbidden (CS-SEC)
+M:System.Net.Http.HttpClient.#ctor;Use IHttpClientFactory or configured SocketsHttpHandler
+M:System.Threading.Tasks.Task.Wait;Sync-over-async is forbidden; use await
+P:System.Threading.Tasks.Task`1.Result;Sync-over-async is forbidden; use await
+M:System.Security.Cryptography.MD5.Create;Broken hash algorithm; use SHA256
+M:System.Security.Cryptography.SHA1.Create;Weak hash algorithm; use SHA256

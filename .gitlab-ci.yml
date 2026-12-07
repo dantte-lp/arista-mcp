@@ -1,0 +1,8 @@
+stages:
+  - test
+
+dotnet_test:
+  stage: test
+  image: mcr.microsoft.com/dotnet/sdk:11.0
+  script:
+    - dotnet test dotnet/AristaMcp.slnx -c Release

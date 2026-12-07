@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AristaMcp.Core/AristaMcp.Core.csproj" />
+    <Project Path="src/AristaMcp.Server/AristaMcp.Server.csproj" />
+    <Project Path="src/AristaMcp.Tests/AristaMcp.Tests.csproj" />
+  </Folder>
+</Solution>

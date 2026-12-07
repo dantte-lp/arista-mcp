@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+title: arista-mcp
+message: "If you use this software or benchmark dataset, please cite it using the metadata from this file."
+type: software
+version: 1.0.0
+date-released: "2026-12-07"
+license: MIT
+repository-code: "https://gitlab.infra4.dev/ioplane/mcp/arista-mcp"
+url: "https://github.com/dantte-lp/arista-mcp"
+abstract: >-
+  Hybrid retrieval and multi-protocol agent server (MCP 2.4.1 stdio and Streamable
+  HTTP, A2A v1.0, llms.txt, OpenAPI 3.2 REST) for Arista EOS and CloudVision
+  documentation powered by .NET 11, PostgreSQL 18 + pgvector halfvec HNSW, native
+  FTS RRF, RLS, and shared OpenVINO IR FP16 inference.
+authors:
+  - family-names: Lavrukhin
+    given-names: Pavel
+    email: admin@infra4.dev
+    alias: dantte
+keywords:
+  - arista
+  - eos
+  - cloudvision
+  - rag
+  - mcp
+  - a2a
+  - postgresql
+  - pgvector
+  - openvino
+  - dotnet
