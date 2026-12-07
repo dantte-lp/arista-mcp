@@ -80,6 +80,23 @@ public sealed class AristaProtocolsTests
         Assert.Contains("# arista-mcp", llms, StringComparison.Ordinal);
     }
 
+    [Theory]
+    [InlineData("https:/www.arista.com/en/support/toi/eos-4-20-1f/13933-evpn-irb", "https://www.arista.com/en/support/toi/eos-4-20-1f/13933-evpn-irb")]
+    [InlineData("http:/www.arista.com/en/um-eos", "http://www.arista.com/en/um-eos")]
+    [InlineData("https://www.arista.com/en/um-eos", "https://www.arista.com/en/um-eos")]
+    [InlineData("file://C:/SHARE/arista/EANTC-MPLSSDNNFV2020-WhitePaper.pdf", null)]
+    [InlineData("repo://ioplane/arista-cvp-re/docs/notes/2026-07-14-p1-execution-log.md", null)]
+    [InlineData("C:\\SHARE\\arista\\guide.pdf", null)]
+    [InlineData("javascript:alert(1)", null)]
+    [InlineData("http://localhost:8080/internal", null)]
+    [InlineData("", null)]
+    [InlineData("   ", null)]
+    [InlineData(null, null)]
+    public void SourceLinkSanitizer_NormalizesOrDropsSourceLinks(string? input, string? expected)
+    {
+        Assert.Equal(expected, SourceLinkSanitizer.NormalizePublicLink(input));
+    }
+
     [Fact]
     public void Architecture_CoreDoesNotDependOnServerOrNpgsql()
     {

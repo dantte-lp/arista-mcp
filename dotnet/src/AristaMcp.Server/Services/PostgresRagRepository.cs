@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Text.Json;
 using AristaMcp.Core.Models;
+using AristaMcp.Core.Retrieval;
 using Npgsql;
 using Pgvector;
 
@@ -108,7 +109,7 @@ public sealed class PostgresRagRepository : IAsyncDisposable
                 string docId = reader.GetString(1);
                 string title = reader.GetString(2);
                 string slug = reader.GetString(3);
-                string url = reader.GetString(4);
+                string? url = SourceLinkSanitizer.NormalizePublicLink(reader.GetString(4));
                 string cat = reader.GetString(5);
                 string prod = reader.GetString(6);
                 string ver = reader.GetString(7);
@@ -307,7 +308,7 @@ public sealed class PostgresRagRepository : IAsyncDisposable
         string tagsRaw = reader.GetString(8);
         string[] tags = ParseTags(tagsRaw);
         return new DocumentSummary(
-            reader.GetString(0), reader.GetString(1), reader.GetString(2), reader.GetString(3),
+            reader.GetString(0), reader.GetString(1), reader.GetString(2), SourceLinkSanitizer.NormalizePublicLink(reader.GetString(3)),
             reader.GetString(4), reader.GetString(5), reader.GetString(6), reader.GetString(7),
             tags, reader.GetInt32(9), reader.GetInt32(10), reader.GetInt32(11),
             reader.GetString(12), await reader.GetFieldValueAsync<DateTimeOffset>(13, ct));
